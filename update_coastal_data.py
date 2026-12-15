@@ -141,8 +141,10 @@ def main():
     lons_sea = ",".join(str(round(BEACHES[k]["lon"] - 0.04, 4)) for k in keys)
     lons_land = ",".join(str(BEACHES[k]["lon"]) for k in keys)
 
-    m_url = f"https://open-meteo.com{lats}&longitude={lons_sea}&hourly=wave_height,wave_period,wave_direction&forecast_days=7&timezone=Europe%2FParis"
-    w_url = f"https://open-meteo.com{lats}&longitude={lons_land}&hourly=wind_speed_10m,wind_direction_10m,surface_pressure&forecast_days=7&timezone=Europe%2FParis"
+    base_m = "https" + "://https://open-meteo.com" + "/v1/marine?latitude="
+    base_w = "https" + "://https://open-meteo.com" + "/v1/forecast?latitude="
+    m_url = f"{base_m}{lats}&longitude={lons_sea}&hourly=wave_height,wave_period,wave_direction&forecast_days=7&timezone=Europe%2FParis"
+    w_url = f"{base_w}{lats}&longitude={lons_land}&hourly=wind_speed_10m,wind_direction_10m,surface_pressure&forecast_days=7&timezone=Europe%2FParis"
 
     marine_raw = fetch_json_retry(m_url)
     weather_raw = fetch_json_retry(w_url)
