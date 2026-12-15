@@ -135,11 +135,13 @@ def send_email_alert(alerts_list):
         "htmlContent": html_body
     }
     try:
-        r = requests.post(
-            "https" + "://https://brevo.com" + "/v3/smtp/email",
-            headers={"api-key": api_key, "Content-Type": "application/json"},
-            json=payload,
-            timeout=15
+        brevo_url = "https" + "://api.brevo" + ".com/v3/smtp/email"
+     r = requests.post(
+         brevo_url,
+         headers={"api-key": api_key, "Content-Type": "application/json"},
+         json=payload,
+         timeout=15
+         
         )
         print("Statut envoi Brevo :", r.status_code)
     except Exception as e:
