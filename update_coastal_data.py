@@ -155,7 +155,7 @@ def main():
     dates = [(now + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(7)]
     keys = list(BEACHES.keys())
     lats = ",".join(str(BEACHES[k]["lat"]) for k in keys)
-    lons_sea = ",".join(str(round(BEACHES[k]["lon"] - 0.04, 4)) for k in keys)
+    lons_sea = ",".join(str(round(BEACHES[k]["lon"] - 0.02, 4)) for k in keys)
     lons_land = ",".join(str(BEACHES[k]["lon"]) for k in keys)
 
     host_m = "marine-api" + ".open-meteo.com"
