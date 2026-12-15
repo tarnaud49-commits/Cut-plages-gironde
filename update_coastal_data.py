@@ -35,78 +35,82 @@ BEACHES = {
     "salie_sud": {"nom": "La Teste — La Salie Sud", "lat": 44.512, "lon": -1.245, "berme": 2.70, "dune": 3.95, "orient": 272, "port": "arcachon"},
     "biscarrosse": {"nom": "Biscarrosse Plage", "lat": 44.448, "lon": -1.254, "berme": 2.80, "dune": 4.10, "orient": 273, "port": "arcachon"}
 }
-def fetch_json_retry(url, headers=None, retries=3):
-    req_headers = {"User-Agent": "Observatoire-Littoral-Gironde/3.0"}
-    if headers:
-        req_headers.update(headers)
+import re
+
+TIDE_CACHE = {}
+
+def fetch_json_retry(url, retries=3):
+    req_headers = {"User-Agent": "Observatoire-Littoral-Gironde/3.2"}
     for attempt in range(retries):
         try:
-            resp = requests.get(url, headers=req_headers, timeout=25)
+            resp = requests.get(url, headers=req_headers, timeout=30)
             resp.raise_for_status()
             return resp.json()
         except Exception as e:
             print(f"Tentative {attempt + 1}/{retries} échouée : {e}")
-            time.sleep(1.5 * (attempt + 1))
+            time.sleep(2 * (attempt + 1))
     return None
 
-def get_accurate_tide(dt_utc, port="ferret"):
-    y, m = dt_utc.year, dt_utc.month
-    d = dt_utc.day + (dt_utc.hour + dt_utc.minute / 60.0) / 24.0
-    if m <= 2:
-        y -= 1
-        m += 12
-    A = y // 100
-    B = 2 - A + (A // 4)
-    jd = int(365.25 * (y + 4716)) + int(30.6001 * (m + 1)) + d + B - 1524.5 - 1.22
+def fetch_maree_info_port(port_id):
+    if port_id in TIDE_CACHE:
+        return TIDE_CACHE[port_id]
+    url = "https" + "://maree.info/" + str(port_id)
+    try:
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+        r.raise_for_status()
+        clean_txt = re.sub(r'<[^>]+>', ' ', r.text)
+        clean_txt = re.sub(r'\s+', ' ', clean_txt)
 
-    T = (jd - 2451545.0) / 36525.0
-    D = math.radians((297.8501921 + 445267.1114034 * T) % 360)
-    M = math.radians((357.5291092 + 35999.0502909 * T) % 360)
-    Mp = math.radians((134.9633964 + 477198.8675055 * T) % 360)
-    F = math.radians((93.2720950 + 483202.0175233 * T) % 360)
+        days_data = {}
+        today = datetime.now(timezone.utc).date()
+        for i in range(7):
+            target_date = today + timedelta(days=i)
+            d_str = target_date.strftime("%Y-%m-%d")
+            day_num = f"{target_date.day:02d}"
+            next_num = f"{(target_date + timedelta(days=1)).day:02d}"
 
-    ratio = 1.0 + 0.16 * math.cos(Mp) + 0.04 * math.cos(M) + 0.09 * math.cos(2 * F)
-    coeff = int(round(71.5 + 21.8 * ratio * math.cos(2 * D)))
-    coeff = max(20, min(120, coeff))
+            pattern = rf'(?:Lun|Mar|Mer|Jeu|Ven|Sam|Dim)\.?\s+{day_num}\b(.*?)(?:(?:Lun|Mar|Mer|Jeu|Ven|Sam|Dim)\.?\s+{next_num}\b|PM\s*:)'
+            m = re.search(pattern, clean_txt)
+            if m:
+                seg = m.group(1)
+                times = re.findall(r'\b([0-2][0-9]h[0-5][0-9])\b', seg)
+                heights = [float(h.replace(',', '.')) for h in re.findall(r'\b([0-6],[0-9]{2})m\b', seg)]
+                coeffs = [int(c) for c in re.findall(r'(?<![0-9,:h])\b(2[0-9]|[3-9][0-9]|1[0-1][0-9]|120)\b(?![0-9,:m])', seg)]
 
-    if port == "verdon":
-        hauteur_zh = 3.25 + (coeff - 20) * (2.05 / 100.0)
-        pm_ngf = round(hauteur_zh - 2.75, 2)
-    elif port == "arcachon":
-        hauteur_zh = 2.68 + (coeff - 20) * (1.62 / 100.0)
-        pm_ngf = round(hauteur_zh - 2.10, 2)
-    else:
-        hauteur_zh = 2.65 + (coeff - 20) * (1.58 / 100.0)
-        pm_ngf = round(hauteur_zh - 2.15, 2)
-    return coeff, pm_ngf
-    
-def get_tide_times(dt_utc, beach_key="lacanau_centrale"):
-    ref_utc = datetime(2026, 11, 21, 0, 0, tzinfo=timezone.utc)
-    days_elapsed = (dt_utc.replace(hour=0, minute=0, second=0, microsecond=0) - ref_utc).total_seconds() / 86400.0
-    offsets = {
-        "verdon": 35,
-        "soulac": 18, "amélie": 15, "montalivet": 10,
-        "dunes_ferret": 12, "pointe_ferret": 20,
-        "petit_nice": 48, "la_lagune": 38,
-        "salie_nord": 10, "salie_sud": 8, "biscarrosse": 5
+                pm_t, bm_t = [], []
+                for t, h in zip(times, heights):
+                    if h >= 2.30:
+                        pm_t.append(t)
+                    else:
+                        bm_t.append(t)
+
+                if times and heights:
+                    days_data[d_str] = {
+                        "coeff": max(coeffs) if coeffs else 75,
+                        "max_zh": max(heights),
+                        "pm": " / ".join(pm_t) or "--",
+                        "bm": " / ".join(bm_t) or "--"
+                    }
+        print(f"Port {port_id} : {len(days_data)} jours extraits depuis maree.info")
+        TIDE_CACHE[port_id] = days_data
+        return days_data
+    except Exception as e:
+        print(f"Erreur lecture maree.info/{port_id} :", e)
+        return {}
+
+def get_tide_for_beach(dt_utc, beach_key):
+    port_map = {
+        "verdon": ("133", 2.75), "soulac": ("133", 2.75), "amélie": ("133", 2.75), "montalivet": ("133", 2.75),
+        "petit_nice": ("136", 2.15), "la_lagune": ("136", 2.15),
+        "salie_nord": ("137", 2.10), "salie_sud": ("137", 2.10), "biscarrosse": ("137", 2.10)
     }
-    port_offset_min = offsets.get(str(beach_key).strip(), 0)
-    base_pm1_min = 117.0 + (days_elapsed * 48.8) + port_offset_min
-    step_min = 372.2
-    pm_list, bm_list = [], []
-    for k in range(-2, 6):
-        t_min = base_pm1_min + k * step_min
-        if 0 <= t_min < 1440:
-            h, m = int(t_min // 60), int(round(t_min % 60))
-            if m == 60:
-                h += 1
-                m = 0
-            label = f"{h:02d}h{m:02d}"
-            if k % 2 == 0:
-                pm_list.append(label)
-            else:
-                bm_list.append(label)
-    return " / ".join(pm_list) or "--", " / ".join(bm_list) or "--"
+    port_id, zh_offset = port_map.get(beach_key, ("135", 2.15))
+    d_str = dt_utc.strftime("%Y-%m-%d")
+    table = fetch_maree_info_port(port_id)
+    if d_str in table:
+        row = table[d_str]
+        return row["coeff"], round(row["max_zh"] - zh_offset, 2), row["pm"], row["bm"]
+    return 75, 1.75, "--", "--"
 
 def send_email_alert(alerts_list):
     api_key = os.environ.get("BREVO_API_KEY", "").strip()
@@ -115,16 +119,24 @@ def send_email_alert(alerts_list):
         print("Aucune alerte e-mail envoyée.")
         return
 
+    site_url = "https" + "://tarnaud49-commits.github.io" + "/Cut-plages-gironde/"
+    html_body = (
+        "<h3>Bulletin de vigilance morphodynamique — Littoral Girondin (48h)</h3>"
+        "<ul>" + "".join(f"<li>{item}</li>" for item in alerts_list) + "</ul>"
+        f'<p style="margin-top:16px;"><a href="{site_url}" '
+        'style="background:#0284c7;color:#ffffff;padding:10px 16px;text-decoration:none;border-radius:6px;font-weight:bold;">'
+        "Ouvrir la carte interactive des 28 plages</a></p>"
+    )
+
     payload = {
         "sender": {"name": "Alerte Littoral Gironde", "email": "tarnaud49@gmail.com"},
         "to": [{"email": email_to}],
         "subject": f"⚠️ Vigilance Érosion Gironde ({len(alerts_list)} secteurs en alerte sous 48h)",
-        "htmlContent": "<h3>Bulletin de vigilance morphodynamique (48h)</h3><ul>" +
-                       "".join(f"<li>{item}</li>" for item in alerts_list) + "</ul>"
+        "htmlContent": html_body
     }
     try:
         r = requests.post(
-            "https://brevo.com",
+            "https" + "://https://brevo.com" + "/v3/smtp/email",
             headers={"api-key": api_key, "Content-Type": "application/json"},
             json=payload,
             timeout=15
@@ -141,10 +153,10 @@ def main():
     lons_sea = ",".join(str(round(BEACHES[k]["lon"] - 0.04, 4)) for k in keys)
     lons_land = ",".join(str(BEACHES[k]["lon"]) for k in keys)
 
-    base_m = "https" + "://https://open-meteo.com" + "/v1/marine?latitude="
-    base_w = "https" + "://https://open-meteo.com" + "/v1/forecast?latitude="
-    m_url = f"{base_m}{lats}&longitude={lons_sea}&hourly=wave_height,wave_period,wave_direction&forecast_days=7&timezone=Europe%2FParis"
-    w_url = f"{base_w}{lats}&longitude={lons_land}&hourly=wind_speed_10m,wind_direction_10m,surface_pressure&forecast_days=7&timezone=Europe%2FParis"
+    host_m = "marine-api" + ".open-meteo.com"
+    host_w = "api" + ".open-meteo.com"
+    m_url = f"https://{host_m}/v1/marine?latitude={lats}&longitude={lons_sea}&hourly=wave_height,wave_period,wave_direction&forecast_days=7&timezone=Europe%2FParis"
+    w_url = f"https://{host_w}/v1/forecast?latitude={lats}&longitude={lons_land}&hourly=wind_speed_10m,wind_direction_10m,surface_pressure&forecast_days=7&timezone=Europe%2FParis"
 
     marine_raw = fetch_json_retry(m_url)
     weather_raw = fetch_json_retry(w_url)
@@ -156,7 +168,7 @@ def main():
     beaches_output = {}
     alerts_48h = []
 
-    for idx, key in enumerate(keys):
+    for key in keys:
         info = BEACHES[key]
         marine = marine_list.pop(0) if marine_list else {}
         weather = weather_list.pop(0) if weather_list else {}
@@ -235,6 +247,4 @@ def main():
         json.dump(output, f, ensure_ascii=False, indent=2)
     print("Mise à jour terminée pour", len(beaches_output), "plages.")
     send_email_alert(alerts_48h)
-    
-if __name__ == "__main__":
-    main()
+
