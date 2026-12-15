@@ -136,23 +136,36 @@ def send_email_alert(alerts_list):
 def main():
     now = datetime.now(timezone.utc)
     dates = [(now + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(7)]
+    keys = list(BEACHES.keys())
+    lats = ",".join(str(BEACHES[k]["lat"]) for k in keys)
+    lons_sea = ",".join(str(round(BEACHES[k]["lon"] - 0.04, 4)) for k in keys)
+    lons_land = ",".join(str(BEACHES[k]["lon"]) for k in keys)
+
+    m_url = f"https://open-meteo.com{lats}&longitude={lons_sea}&hourly=wave_height,wave_period,wave_direction&forecast_days=7&timezone=Europe%2FParis"
+    w_url = f"https://open-meteo.com{lats}&longitude={lons_land}&hourly=wind_speed_10m,wind_direction_10m,surface_pressure&forecast_days=7&timezone=Europe%2FParis"
+
+    marine_raw = fetch_json_retry(m_url)
+    weather_raw = fetch_json_retry(w_url)
+
+    marine_list = marine_raw if isinstance(marine_raw, list) else ([marine_raw] if isinstance(marine_raw, dict) else [])
+    weather_list = weather_raw if isinstance(weather_raw, list) else ([weather_raw] if isinstance(weather_raw, dict) else [])
+    print(f"Données reçues : {len(marine_list)} points houle, {len(weather_list)} points vent")
+
     beaches_output = {}
     alerts_48h = []
 
-    for key, info in BEACHES.items():
-        m_url = f"https://open-meteo.com{info['lat']}&longitude={info['lon']}&hourly=wave_height,wave_period,wave_direction&forecast_days=7&timezone=Europe%2FParis"
-        w_url = f"https://open-meteo.com{info['lat']}&longitude={info['lon']}&hourly=wind_speed_10m,wind_direction_10m,surface_pressure&forecast_days=7&timezone=Europe%2FParis"
-        marine = fetch_json_retry(m_url)
-        weather = fetch_json_retry(w_url)
+    for idx, key in enumerate(keys):
+        info = BEACHES[key]
+        marine = marine_list.pop(0) if marine_list else {}
+        weather = weather_list.pop(0) if weather_list else {}
         daily_list = []
 
         for day_idx, d_str in enumerate(dates):
             dt_day = now + timedelta(days=day_idx, hours=12)
-            coeff, pm_ngf = get_accurate_tide(dt_day, info["port"])
-            pm_times, bm_times = get_tide_times(dt_day, key)
+            coeff, pm_ngf, pm_times, bm_times = get_tide_for_beach(dt_day, key)
             h_slice = slice(day_idx * 24, (day_idx + 1) * 24)
 
-            if marine and "hourly" in marine:
+            if "hourly" in marine and "wave_height" in marine["hourly"]:
                 hs_vals = [x for x in marine["hourly"]["wave_height"][h_slice] if x is not None]
                 tp_vals = [x for x in marine["hourly"]["wave_period"][h_slice] if x is not None]
                 wd_vals = [x for x in marine["hourly"]["wave_direction"][h_slice] if x is not None]
@@ -160,9 +173,9 @@ def main():
                 tp = max(tp_vals) if tp_vals else 10.0
                 wave_dir = int(wd_vals[len(wd_vals) // 2]) if wd_vals else 280
             else:
-                hs, tp, wave_dir = 1.6, 10.5, 280
+                hs, tp, wave_dir = 1.5, 10.0, 280
 
-            if weather and "hourly" in weather:
+            if "hourly" in weather and "wind_speed_10m" in weather["hourly"]:
                 wind_vals = [x for x in weather["hourly"]["wind_speed_10m"][h_slice] if x is not None]
                 wdir_vals = [x for x in weather["hourly"]["wind_direction_10m"][h_slice] if x is not None]
                 press_vals = [x for x in weather["hourly"]["surface_pressure"][h_slice] if x is not None]
@@ -177,7 +190,7 @@ def main():
 
             surcote_baro = max(0.0, (1015.0 - press) * 0.01)
             wind_setup = max(-0.08, onshore_wind * 0.0045)
-                        runup = 0.39 * math.sqrt(hs * (1.56 * (tp ** 2)) * 0.048)
+            runup = 0.39 * math.sqrt(hs * (1.56 * (tp ** 2)) * 0.048)
             total_water = round(pm_ngf + surcote_baro + wind_setup + runup, 2)
 
             wave_obliquity = abs(((wave_dir - info["orient"] + 180) % 360) - 180)
@@ -186,7 +199,7 @@ def main():
             effective_power = int(round((hs ** 2) * tp * obliquity_factor * wind_cut_factor))
 
             dune_attack = total_water >= (info["dune"] - 0.15)
-            cut_estran = (not dune_attack) and (effective_power >= 42 or (total_water >= (info["berme"] - 0.15) and hs >= 1.90))
+            cut_estran = (not dune_attack) and (effective_power >= 35 or (total_water >= (info["berme"] - 0.20) and hs >= 1.80))
             status = "dune" if dune_attack else ("cut" if cut_estran else "safe")
 
             if day_idx <= 1 and status != "safe":
@@ -211,7 +224,6 @@ def main():
             })
 
         beaches_output[key] = daily_list
-        time.sleep(0.25)
 
     output = {
         "updated_at": now.strftime("%d/%m/%Y %H:%M UTC"),
@@ -219,8 +231,8 @@ def main():
     }
     with open("data_littoral.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print("Mise à jour individuelle terminée pour", len(beaches_output), "plages.")
+    print("Mise à jour terminée pour", len(beaches_output), "plages.")
     send_email_alert(alerts_48h)
-
+    
 if __name__ == "__main__":
     main()
