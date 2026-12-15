@@ -177,16 +177,16 @@ def main():
 
             surcote_baro = max(0.0, (1015.0 - press) * 0.01)
             wind_setup = max(-0.08, onshore_wind * 0.0045)
-            runup = 0.34 * math.sqrt(hs * (1.56 * (tp ** 2)) * 0.042)
+                        runup = 0.39 * math.sqrt(hs * (1.56 * (tp ** 2)) * 0.048)
             total_water = round(pm_ngf + surcote_baro + wind_setup + runup, 2)
 
             wave_obliquity = abs(((wave_dir - info["orient"] + 180) % 360) - 180)
-            obliquity_factor = 1.22 if 18 <= wave_obliquity <= 55 else 1.0
-            wind_cut_factor = 1.0 + max(-0.12, min(0.28, onshore_wind * 0.0045))
+            obliquity_factor = 1.25 if 15 <= wave_obliquity <= 60 else 1.0
+            wind_cut_factor = 1.0 + max(-0.10, min(0.32, onshore_wind * 0.005))
             effective_power = int(round((hs ** 2) * tp * obliquity_factor * wind_cut_factor))
 
-            dune_attack = total_water >= (info["dune"] - 0.12)
-            cut_estran = (not dune_attack) and (effective_power >= 58 or (total_water >= info["berme"] and hs >= 2.25))
+            dune_attack = total_water >= (info["dune"] - 0.15)
+            cut_estran = (not dune_attack) and (effective_power >= 42 or (total_water >= (info["berme"] - 0.15) and hs >= 1.90))
             status = "dune" if dune_attack else ("cut" if cut_estran else "safe")
 
             if day_idx <= 1 and status != "safe":
