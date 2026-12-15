@@ -248,7 +248,7 @@ def main():
     print("Mise à jour terminée pour", len(beaches_output), "plages.")
     send_email_alert(alerts_48h)
     
-    if __name__ == "__main__":
-        main()
+if __name__ == "__main__":
+    main()
 
 
