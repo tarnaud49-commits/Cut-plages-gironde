@@ -249,6 +249,6 @@ def main():
     send_email_alert(alerts_48h)
     
     if __name__ == "__main__":
-    main()
+        main()
 
 
