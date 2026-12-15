@@ -247,4 +247,8 @@ def main():
         json.dump(output, f, ensure_ascii=False, indent=2)
     print("Mise à jour terminée pour", len(beaches_output), "plages.")
     send_email_alert(alerts_48h)
+    
+    if __name__ == "__main__":
+    main()
+
 
