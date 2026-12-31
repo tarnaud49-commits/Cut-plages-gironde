@@ -179,19 +179,21 @@ def main():
         weather = weather_list.pop(0) if weather_list else {}
         daily_list = []
 
+        cumulative_energy = 0.0
         for day_idx, d_str in enumerate(dates):
             dt_day = now + timedelta(days=day_idx, hours=12)
             coeff, pm_ngf, pm_times, bm_times = get_tide_for_beach(dt_day, key)
             h_slice = slice(day_idx * 24, (day_idx + 1) * 24)
 
             if "hourly" in marine and "wave_height" in marine["hourly"]:
-                hs_vals = [x for x in marine["hourly"]["wave_height"][h_slice] if x is not None]
-                tp_vals = [x for x in marine["hourly"]["wave_period"][h_slice] if x is not None]
-                wd_vals = [x for x in marine["hourly"]["wave_direction"][h_slice] if x is not None]
-                hs = max(hs_vals) if hs_vals else 1.5
-                tp = max(tp_vals) if tp_vals else 10.0
-                wave_dir = int(wd_vals[len(wd_vals) // 2]) if wd_vals else 280
+                hs_arr = [x if x is not None else 1.5 for x in marine["hourly"]["wave_height"][h_slice]]
+                tp_arr = [x if x is not None else 10.0 for x in marine["hourly"]["wave_period"][h_slice]]
+                wd_arr = [x for x in marine["hourly"]["wave_direction"][h_slice] if x is not None]
+                hs = max(hs_arr) if hs_arr else 1.5
+                tp = max(tp_arr) if tp_arr else 10.0
+                wave_dir = int(wd_arr[len(wd_arr) // 2]) if wd_arr else 280
             else:
+                hs_arr, tp_arr = [1.5] * 24, [10.0] * 24
                 hs, tp, wave_dir = 1.5, 10.0, 280
 
             if "hourly" in weather and "wind_speed_10m" in weather["hourly"]:
@@ -217,13 +219,48 @@ def main():
             wind_cut_factor = 1.0 + max(-0.10, min(0.32, onshore_wind * 0.005))
             effective_power = int(round((hs ** 2) * tp * obliquity_factor * wind_cut_factor))
 
-            dune_attack = total_water >= (info["dune"] - 0.15)
-            cut_estran = (not dune_attack) and (effective_power >= 35 or (total_water >= (info["berme"] - 0.20) and hs >= 1.80))
-            status = "dune" if dune_attack else ("cut" if cut_estran else "safe")
+            # 1. Énergie cumulative glissante (accumulation de fatigue du stock de sable)
+            cumulative_energy = round(cumulative_energy * 0.55 + effective_power, 1)
+
+            # 2. Heures réelles de submersion autour de la pleine mer (courbe de marée horaire)
+            submersion_hours = 0
+            for h_idx in range(min(24, len(hs_arr))):
+                tide_curve = pm_ngf - 1.15 * (1.0 - math.cos(2.0 * math.pi * (h_idx % 12.4) / 12.4))
+                h_runup = 0.39 * math.sqrt(hs_arr[h_idx] * (1.56 * (tp_arr[h_idx] ** 2)) * 0.048)
+                if (tide_curve + surcote_baro + wind_setup + h_runup) >= (info["berme"] - 0.10):
+                    submersion_hours += 1
+
+            # 3. Diagnostic d'appauvrissement réel (nécessite durée ou fatigue cumulée)
+            dune_attack = (total_water >= (info["dune"] - 0.10)) and (submersion_hours >= 2 or cumulative_energy >= 95)
+            cut_estran = (not dune_attack) and (
+                (effective_power >= 42 and submersion_hours >= 2) or cumulative_energy >= 78
+            )
+
+            is_avere = False
+            if day_idx == 0 and "hourly" in marine and "wave_height" in marine["hourly"]:
+                current_hour = datetime.now().hour
+                past_hs = [x for x in marine["hourly"]["wave_height"][:max(1, current_hour)] if x is not None]
+                if past_hs and max(past_hs) >= 2.60 and (dune_attack or cumulative_energy >= 90):
+                    is_avere = True
+
+            if is_avere:
+                status = "avere"
+            elif dune_attack:
+                status = "dune"
+            elif cut_estran:
+                status = "cut"
+            else:
+                status = "safe"
 
             if day_idx <= 1 and status != "safe":
-                label = "ATTAQUE DUNE (Rouge)" if status == "dune" else "CUT D'ESTRAN (Bleu)"
-                alerts_48h.append(f"<b>{info['nom']}</b> ({d_str}) : {label} — Houle {hs}m/{tp}s, Vent {wind}km/h, Coeff {coeff}, Eau max +{total_water}m NGF")
+                labels_map = {
+                    "avere": "APPAUVRISSEMENT AVÉRÉ (Violet)",
+                    "dune": "ATTAQUE DUNE DURABLE (Rouge)",
+                    "cut": "DÉMAIGRISSEMENT ESTRAN (Bleu)"
+                }
+                alerts_48h.append(
+                    f"<b>{info['nom']}</b> ({d_str}) : {labels_map[status]} — Énergie cumulée {cumulative_energy}, Submersion {submersion_hours}h, Houle {hs}m/{tp}s"
+                )
 
             daily_list.append({
                 "date": d_str,
@@ -237,8 +274,11 @@ def main():
                 "bmTimes": bm_times,
                 "totalWater": total_water,
                 "effectivePower": effective_power,
+                "cumulEnergy": cumulative_energy,
+                "submersionHours": submersion_hours,
                 "duneAttack": dune_attack,
                 "cutEstran": cut_estran,
+                "isAvere": is_avere,
                 "status": status
             })
 
