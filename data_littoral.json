@@ -1,5 +1,5 @@
 {
-  "updated_at": "31/12/2026 13:21 UTC",
+  "updated_at": "31/12/2026 14:25 UTC",
   "beaches": {
     "verdon": [
       {
@@ -14,9 +14,12 @@
         "bmTimes": "05h46 / 18h23",
         "totalWater": 4.66,
         "effectivePower": 183,
+        "cumulEnergy": 183.0,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -30,8 +33,11 @@
         "bmTimes": "06h50 / 19h29",
         "totalWater": 5.23,
         "effectivePower": 501,
+        "cumulEnergy": 601.6,
+        "submersionHours": 19,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -46,8 +52,11 @@
         "bmTimes": "07h57 / 20h34",
         "totalWater": 4.55,
         "effectivePower": 147,
+        "cumulEnergy": 477.9,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -62,9 +71,12 @@
         "bmTimes": "09h02 / 21h32",
         "totalWater": 3.36,
         "effectivePower": 23,
+        "cumulEnergy": 285.8,
+        "submersionHours": 7,
         "duneAttack": false,
-        "cutEstran": false,
-        "status": "safe"
+        "cutEstran": true,
+        "isAvere": false,
+        "status": "cut"
       },
       {
         "date": "2027-01-04",
@@ -78,9 +90,12 @@
         "bmTimes": "09h59 / 22h20",
         "totalWater": 3.17,
         "effectivePower": 9,
+        "cumulEnergy": 166.2,
+        "submersionHours": 7,
         "duneAttack": false,
-        "cutEstran": false,
-        "status": "safe"
+        "cutEstran": true,
+        "isAvere": false,
+        "status": "cut"
       },
       {
         "date": "2027-01-05",
@@ -94,8 +109,11 @@
         "bmTimes": "10h45 / 23h01",
         "totalWater": 3.84,
         "effectivePower": 43,
+        "cumulEnergy": 134.4,
+        "submersionHours": 8,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -110,8 +128,11 @@
         "bmTimes": "--",
         "totalWater": 4.01,
         "effectivePower": 88,
+        "cumulEnergy": 161.9,
+        "submersionHours": 10,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -121,16 +142,19 @@
         "hs": 4.2,
         "tp": 12.6,
         "waveDir": 291,
-        "wind": 68.9,
+        "wind": 66.5,
         "windDir": 301,
         "coeff": 51,
         "pmTimes": "00h01 / 12h28",
         "bmTimes": "05h46 / 18h23",
-        "totalWater": 4.96,
-        "effectivePower": 292,
+        "totalWater": 4.95,
+        "effectivePower": 291,
+        "cumulEnergy": 291.0,
+        "submersionHours": 19,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -144,8 +168,11 @@
         "bmTimes": "06h50 / 19h29",
         "totalWater": 5.43,
         "effectivePower": 504,
+        "cumulEnergy": 664.0,
+        "submersionHours": 21,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -160,8 +187,11 @@
         "bmTimes": "07h57 / 20h34",
         "totalWater": 4.84,
         "effectivePower": 237,
+        "cumulEnergy": 602.2,
+        "submersionHours": 15,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -176,8 +206,11 @@
         "bmTimes": "09h02 / 21h32",
         "totalWater": 3.55,
         "effectivePower": 41,
+        "cumulEnergy": 372.2,
+        "submersionHours": 9,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -192,9 +225,12 @@
         "bmTimes": "09h59 / 22h20",
         "totalWater": 3.31,
         "effectivePower": 16,
+        "cumulEnergy": 220.7,
+        "submersionHours": 8,
         "duneAttack": false,
-        "cutEstran": false,
-        "status": "safe"
+        "cutEstran": true,
+        "isAvere": false,
+        "status": "cut"
       },
       {
         "date": "2027-01-05",
@@ -208,8 +244,11 @@
         "bmTimes": "10h45 / 23h01",
         "totalWater": 4.19,
         "effectivePower": 86,
+        "cumulEnergy": 207.4,
+        "submersionHours": 11,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -224,8 +263,11 @@
         "bmTimes": "--",
         "totalWater": 4.44,
         "effectivePower": 172,
+        "cumulEnergy": 286.1,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -235,16 +277,19 @@
         "hs": 4.2,
         "tp": 12.6,
         "waveDir": 291,
-        "wind": 55.1,
+        "wind": 48.6,
         "windDir": 290,
         "coeff": 51,
         "pmTimes": "00h01 / 12h28",
         "bmTimes": "05h46 / 18h23",
-        "totalWater": 4.92,
-        "effectivePower": 282,
+        "totalWater": 4.9,
+        "effectivePower": 275,
+        "cumulEnergy": 275.0,
+        "submersionHours": 17,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -256,10 +301,13 @@
         "coeff": 45,
         "pmTimes": "01h08 / 13h41",
         "bmTimes": "06h50 / 19h29",
-        "totalWater": 5.4,
+        "totalWater": 5.39,
         "effectivePower": 491,
+        "cumulEnergy": 642.2,
+        "submersionHours": 21,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -274,8 +322,11 @@
         "bmTimes": "07h57 / 20h34",
         "totalWater": 4.84,
         "effectivePower": 233,
+        "cumulEnergy": 586.2,
+        "submersionHours": 15,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -290,8 +341,11 @@
         "bmTimes": "09h02 / 21h32",
         "totalWater": 3.57,
         "effectivePower": 41,
+        "cumulEnergy": 363.4,
+        "submersionHours": 9,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -306,9 +360,12 @@
         "bmTimes": "09h59 / 22h20",
         "totalWater": 3.32,
         "effectivePower": 16,
+        "cumulEnergy": 215.9,
+        "submersionHours": 8,
         "duneAttack": false,
-        "cutEstran": false,
-        "status": "safe"
+        "cutEstran": true,
+        "isAvere": false,
+        "status": "cut"
       },
       {
         "date": "2027-01-05",
@@ -322,8 +379,11 @@
         "bmTimes": "10h45 / 23h01",
         "totalWater": 4.2,
         "effectivePower": 86,
+        "cumulEnergy": 204.7,
+        "submersionHours": 11,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -338,8 +398,11 @@
         "bmTimes": "--",
         "totalWater": 4.44,
         "effectivePower": 215,
+        "cumulEnergy": 327.6,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -356,9 +419,12 @@
         "bmTimes": "05h46 / 18h23",
         "totalWater": 4.97,
         "effectivePower": 312,
+        "cumulEnergy": 312.0,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -372,8 +438,11 @@
         "bmTimes": "06h50 / 19h29",
         "totalWater": 5.43,
         "effectivePower": 503,
+        "cumulEnergy": 674.6,
+        "submersionHours": 20,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -386,10 +455,13 @@
         "coeff": 46,
         "pmTimes": "02h14 / 14h48",
         "bmTimes": "07h57 / 20h34",
-        "totalWater": 4.82,
+        "totalWater": 4.83,
         "effectivePower": 252,
+        "cumulEnergy": 623.0,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -404,8 +476,11 @@
         "bmTimes": "09h02 / 21h32",
         "totalWater": 3.6,
         "effectivePower": 48,
+        "cumulEnergy": 390.7,
+        "submersionHours": 8,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -420,9 +495,12 @@
         "bmTimes": "09h59 / 22h20",
         "totalWater": 3.33,
         "effectivePower": 18,
+        "cumulEnergy": 232.9,
+        "submersionHours": 7,
         "duneAttack": false,
-        "cutEstran": false,
-        "status": "safe"
+        "cutEstran": true,
+        "isAvere": false,
+        "status": "cut"
       },
       {
         "date": "2027-01-05",
@@ -436,8 +514,11 @@
         "bmTimes": "10h45 / 23h01",
         "totalWater": 4.26,
         "effectivePower": 97,
+        "cumulEnergy": 225.1,
+        "submersionHours": 10,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -452,8 +533,11 @@
         "bmTimes": "--",
         "totalWater": 4.5,
         "effectivePower": 232,
+        "cumulEnergy": 355.8,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -470,9 +554,12 @@
         "bmTimes": "05h21 / 18h04",
         "totalWater": 4.31,
         "effectivePower": 333,
+        "cumulEnergy": 333.0,
+        "submersionHours": 8,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -486,8 +573,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.73,
         "effectivePower": 522,
+        "cumulEnergy": 705.1,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -502,8 +592,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.23,
         "effectivePower": 305,
+        "cumulEnergy": 692.8,
+        "submersionHours": 9,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -518,8 +611,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 2.86,
         "effectivePower": 43,
+        "cumulEnergy": 424.0,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -534,9 +630,12 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.56,
         "effectivePower": 17,
+        "cumulEnergy": 250.2,
+        "submersionHours": 0,
         "duneAttack": false,
-        "cutEstran": false,
-        "status": "safe"
+        "cutEstran": true,
+        "isAvere": false,
+        "status": "cut"
       },
       {
         "date": "2027-01-05",
@@ -550,8 +649,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.49,
         "effectivePower": 98,
+        "cumulEnergy": 235.6,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -566,8 +668,11 @@
         "bmTimes": "--",
         "totalWater": 4.52,
         "effectivePower": 237,
+        "cumulEnergy": 366.6,
+        "submersionHours": 11,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -577,16 +682,19 @@
         "hs": 5.68,
         "tp": 12.2,
         "waveDir": 294,
-        "wind": 63.4,
+        "wind": 67.5,
         "windDir": 300,
         "coeff": 47,
         "pmTimes": "12h01",
         "bmTimes": "05h21 / 18h04",
-        "totalWater": 4.57,
-        "effectivePower": 633,
+        "totalWater": 4.59,
+        "effectivePower": 642,
+        "cumulEnergy": 642.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -600,8 +708,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.99,
         "effectivePower": 811,
+        "cumulEnergy": 1164.1,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -614,10 +725,13 @@
         "coeff": 46,
         "pmTimes": "01h50 / 14h23",
         "bmTimes": "07h53 / 20h28",
-        "totalWater": 4.56,
+        "totalWater": 4.57,
         "effectivePower": 554,
+        "cumulEnergy": 1194.3,
+        "submersionHours": 10,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -632,8 +746,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.11,
         "effectivePower": 98,
+        "cumulEnergy": 754.9,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -648,8 +765,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.74,
         "effectivePower": 43,
+        "cumulEnergy": 458.2,
+        "submersionHours": 0,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -664,8 +784,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.9,
         "effectivePower": 193,
+        "cumulEnergy": 445.0,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -680,8 +803,11 @@
         "bmTimes": "--",
         "totalWater": 4.62,
         "effectivePower": 361,
+        "cumulEnergy": 605.8,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -698,9 +824,12 @@
         "bmTimes": "05h21 / 18h04",
         "totalWater": 4.52,
         "effectivePower": 631,
+        "cumulEnergy": 631.0,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -714,8 +843,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.97,
         "effectivePower": 822,
+        "cumulEnergy": 1169.0,
+        "submersionHours": 17,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -730,8 +862,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.57,
         "effectivePower": 601,
+        "cumulEnergy": 1244.0,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -746,8 +881,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.16,
         "effectivePower": 104,
+        "cumulEnergy": 788.2,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -762,8 +900,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.83,
         "effectivePower": 47,
+        "cumulEnergy": 480.5,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -778,8 +919,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.85,
         "effectivePower": 194,
+        "cumulEnergy": 458.3,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -794,8 +938,11 @@
         "bmTimes": "--",
         "totalWater": 4.59,
         "effectivePower": 362,
+        "cumulEnergy": 614.1,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -805,16 +952,19 @@
         "hs": 5.8,
         "tp": 11.8,
         "waveDir": 293,
-        "wind": 53.7,
+        "wind": 50.7,
         "windDir": 282,
         "coeff": 47,
         "pmTimes": "12h01",
         "bmTimes": "05h21 / 18h04",
-        "totalWater": 4.52,
-        "effectivePower": 631,
+        "totalWater": 4.5,
+        "effectivePower": 624,
+        "cumulEnergy": 624.0,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -828,8 +978,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.94,
         "effectivePower": 816,
+        "cumulEnergy": 1159.2,
+        "submersionHours": 17,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -844,8 +997,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.54,
         "effectivePower": 586,
+        "cumulEnergy": 1223.6,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -860,8 +1016,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.15,
         "effectivePower": 104,
+        "cumulEnergy": 777.0,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -876,8 +1035,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.82,
         "effectivePower": 47,
+        "cumulEnergy": 474.4,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -892,9 +1054,12 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.85,
         "effectivePower": 194,
-        "duneAttack": true,
-        "cutEstran": false,
-        "status": "dune"
+        "cumulEnergy": 454.9,
+        "submersionHours": 5,
+        "duneAttack": false,
+        "cutEstran": true,
+        "isAvere": false,
+        "status": "cut"
       },
       {
         "date": "2027-01-06",
@@ -908,8 +1073,11 @@
         "bmTimes": "--",
         "totalWater": 4.59,
         "effectivePower": 362,
+        "cumulEnergy": 612.2,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -919,16 +1087,19 @@
         "hs": 5.8,
         "tp": 11.8,
         "waveDir": 293,
-        "wind": 54.6,
+        "wind": 50.7,
         "windDir": 282,
         "coeff": 47,
         "pmTimes": "12h01",
         "bmTimes": "05h21 / 18h04",
-        "totalWater": 4.51,
-        "effectivePower": 634,
+        "totalWater": 4.49,
+        "effectivePower": 624,
+        "cumulEnergy": 624.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -942,8 +1113,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.93,
         "effectivePower": 817,
+        "cumulEnergy": 1160.2,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -958,8 +1132,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.55,
         "effectivePower": 598,
+        "cumulEnergy": 1236.1,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -974,8 +1151,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.14,
         "effectivePower": 104,
+        "cumulEnergy": 783.9,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -990,8 +1170,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.81,
         "effectivePower": 47,
+        "cumulEnergy": 478.1,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1006,8 +1189,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.85,
         "effectivePower": 194,
+        "cumulEnergy": 457.0,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1022,8 +1208,11 @@
         "bmTimes": "--",
         "totalWater": 4.59,
         "effectivePower": 362,
+        "cumulEnergy": 613.4,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -1033,16 +1222,19 @@
         "hs": 5.8,
         "tp": 11.8,
         "waveDir": 293,
-        "wind": 57.7,
+        "wind": 53.5,
         "windDir": 284,
         "coeff": 47,
         "pmTimes": "12h01",
         "bmTimes": "05h21 / 18h04",
-        "totalWater": 4.52,
-        "effectivePower": 641,
+        "totalWater": 4.5,
+        "effectivePower": 630,
+        "cumulEnergy": 630.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -1056,8 +1248,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.94,
         "effectivePower": 822,
+        "cumulEnergy": 1168.5,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1072,8 +1267,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.59,
         "effectivePower": 625,
+        "cumulEnergy": 1267.7,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1088,8 +1286,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.14,
         "effectivePower": 104,
+        "cumulEnergy": 801.2,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1104,8 +1305,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.8,
         "effectivePower": 47,
+        "cumulEnergy": 487.7,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1120,8 +1324,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.86,
         "effectivePower": 194,
+        "cumulEnergy": 462.2,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1136,8 +1343,11 @@
         "bmTimes": "--",
         "totalWater": 4.59,
         "effectivePower": 360,
+        "cumulEnergy": 614.2,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -1154,9 +1364,12 @@
         "bmTimes": "05h21 / 18h04",
         "totalWater": 4.52,
         "effectivePower": 642,
+        "cumulEnergy": 642.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -1170,8 +1383,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.98,
         "effectivePower": 822,
+        "cumulEnergy": 1175.1,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1186,8 +1402,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.62,
         "effectivePower": 642,
+        "cumulEnergy": 1288.3,
+        "submersionHours": 11,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1202,8 +1421,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.14,
         "effectivePower": 104,
+        "cumulEnergy": 812.6,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1218,8 +1440,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.8,
         "effectivePower": 47,
+        "cumulEnergy": 493.9,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1234,8 +1459,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.86,
         "effectivePower": 194,
+        "cumulEnergy": 465.6,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1250,8 +1478,11 @@
         "bmTimes": "--",
         "totalWater": 4.58,
         "effectivePower": 360,
+        "cumulEnergy": 616.1,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -1268,9 +1499,12 @@
         "bmTimes": "05h21 / 18h04",
         "totalWater": 4.52,
         "effectivePower": 652,
+        "cumulEnergy": 652.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -1284,8 +1518,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.98,
         "effectivePower": 845,
+        "cumulEnergy": 1203.6,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1300,8 +1537,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.63,
         "effectivePower": 662,
+        "cumulEnergy": 1324.0,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1316,8 +1556,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.16,
         "effectivePower": 109,
+        "cumulEnergy": 837.2,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1332,8 +1575,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.84,
         "effectivePower": 50,
+        "cumulEnergy": 510.5,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1348,8 +1594,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.86,
         "effectivePower": 197,
+        "cumulEnergy": 477.8,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1364,8 +1613,11 @@
         "bmTimes": "--",
         "totalWater": 4.6,
         "effectivePower": 369,
+        "cumulEnergy": 631.8,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -1382,9 +1634,12 @@
         "bmTimes": "05h21 / 18h04",
         "totalWater": 4.5,
         "effectivePower": 643,
+        "cumulEnergy": 643.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -1398,8 +1653,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.97,
         "effectivePower": 845,
+        "cumulEnergy": 1198.7,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1414,8 +1672,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.63,
         "effectivePower": 663,
+        "cumulEnergy": 1322.3,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1430,8 +1691,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.16,
         "effectivePower": 109,
+        "cumulEnergy": 836.3,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1446,8 +1710,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.84,
         "effectivePower": 50,
+        "cumulEnergy": 510.0,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1462,8 +1729,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.86,
         "effectivePower": 197,
+        "cumulEnergy": 477.5,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1478,8 +1748,11 @@
         "bmTimes": "--",
         "totalWater": 4.6,
         "effectivePower": 369,
+        "cumulEnergy": 631.6,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -1496,9 +1769,12 @@
         "bmTimes": "05h21 / 18h04",
         "totalWater": 4.56,
         "effectivePower": 658,
+        "cumulEnergy": 658.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -1512,8 +1788,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 5.0,
         "effectivePower": 828,
+        "cumulEnergy": 1189.9,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1526,10 +1805,13 @@
         "coeff": 46,
         "pmTimes": "01h50 / 14h23",
         "bmTimes": "07h53 / 20h28",
-        "totalWater": 4.68,
+        "totalWater": 4.67,
         "effectivePower": 654,
+        "cumulEnergy": 1308.4,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1544,8 +1826,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.21,
         "effectivePower": 137,
+        "cumulEnergy": 856.6,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1560,8 +1845,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.87,
         "effectivePower": 50,
+        "cumulEnergy": 521.1,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1576,8 +1864,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.86,
         "effectivePower": 194,
+        "cumulEnergy": 480.6,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1592,8 +1883,11 @@
         "bmTimes": "--",
         "totalWater": 4.65,
         "effectivePower": 379,
+        "cumulEnergy": 643.3,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -1610,9 +1904,12 @@
         "bmTimes": "05h21 / 18h04",
         "totalWater": 4.61,
         "effectivePower": 689,
+        "cumulEnergy": 689.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -1626,8 +1923,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.99,
         "effectivePower": 828,
+        "cumulEnergy": 1207.0,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1642,8 +1942,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.67,
         "effectivePower": 654,
+        "cumulEnergy": 1317.8,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1658,8 +1961,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.2,
         "effectivePower": 137,
+        "cumulEnergy": 861.8,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1674,8 +1980,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.86,
         "effectivePower": 50,
+        "cumulEnergy": 524.0,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1690,8 +1999,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.86,
         "effectivePower": 194,
+        "cumulEnergy": 482.2,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1706,8 +2018,11 @@
         "bmTimes": "--",
         "totalWater": 4.65,
         "effectivePower": 379,
+        "cumulEnergy": 644.2,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -1717,16 +2032,19 @@
         "hs": 5.94,
         "tp": 11.9,
         "waveDir": 295,
-        "wind": 59.0,
+        "wind": 61.1,
         "windDir": 283,
         "coeff": 47,
         "pmTimes": "12h01",
         "bmTimes": "05h21 / 18h04",
-        "totalWater": 4.59,
-        "effectivePower": 678,
+        "totalWater": 4.6,
+        "effectivePower": 684,
+        "cumulEnergy": 684.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -1740,8 +2058,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.99,
         "effectivePower": 826,
+        "cumulEnergy": 1202.2,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1756,8 +2077,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.64,
         "effectivePower": 641,
+        "cumulEnergy": 1302.2,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1772,8 +2096,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.2,
         "effectivePower": 137,
+        "cumulEnergy": 853.2,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1788,8 +2115,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.86,
         "effectivePower": 50,
+        "cumulEnergy": 519.3,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1804,8 +2134,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.86,
         "effectivePower": 194,
+        "cumulEnergy": 479.6,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1820,8 +2153,11 @@
         "bmTimes": "--",
         "totalWater": 4.65,
         "effectivePower": 379,
+        "cumulEnergy": 642.8,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -1831,16 +2167,19 @@
         "hs": 5.94,
         "tp": 11.9,
         "waveDir": 295,
-        "wind": 48.3,
+        "wind": 55.4,
         "windDir": 279,
         "coeff": 47,
         "pmTimes": "12h01",
         "bmTimes": "05h21 / 18h04",
-        "totalWater": 4.54,
-        "effectivePower": 651,
+        "totalWater": 4.58,
+        "effectivePower": 670,
+        "cumulEnergy": 670.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -1852,10 +2191,13 @@
         "coeff": 45,
         "pmTimes": "00h42 / 13h18",
         "bmTimes": "06h33 / 19h21",
-        "totalWater": 5.0,
+        "totalWater": 5.01,
         "effectivePower": 828,
+        "cumulEnergy": 1196.5,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1870,8 +2212,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.69,
         "effectivePower": 667,
+        "cumulEnergy": 1325.1,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1886,8 +2231,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.2,
         "effectivePower": 137,
+        "cumulEnergy": 865.8,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1902,8 +2250,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.86,
         "effectivePower": 50,
+        "cumulEnergy": 526.2,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1918,8 +2269,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.86,
         "effectivePower": 194,
+        "cumulEnergy": 483.4,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -1934,8 +2288,11 @@
         "bmTimes": "--",
         "totalWater": 4.65,
         "effectivePower": 380,
+        "cumulEnergy": 645.9,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -1945,16 +2302,19 @@
         "hs": 5.32,
         "tp": 12.1,
         "waveDir": 295,
-        "wind": 67.5,
+        "wind": 64.6,
         "windDir": 278,
         "coeff": 47,
         "pmTimes": "12h01",
         "bmTimes": "05h21 / 18h04",
-        "totalWater": 4.5,
+        "totalWater": 4.48,
         "effectivePower": 563,
+        "cumulEnergy": 563.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -1968,8 +2328,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.88,
         "effectivePower": 696,
+        "cumulEnergy": 1005.7,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -1984,8 +2347,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.64,
         "effectivePower": 578,
+        "cumulEnergy": 1131.1,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2000,8 +2366,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.17,
         "effectivePower": 113,
+        "cumulEnergy": 735.1,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2016,8 +2385,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.81,
         "effectivePower": 42,
+        "cumulEnergy": 446.3,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2032,8 +2404,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.75,
         "effectivePower": 157,
+        "cumulEnergy": 402.5,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2048,8 +2423,11 @@
         "bmTimes": "--",
         "totalWater": 4.6,
         "effectivePower": 318,
+        "cumulEnergy": 539.4,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -2059,16 +2437,19 @@
         "hs": 4.9,
         "tp": 12.1,
         "waveDir": 296,
-        "wind": 53.3,
+        "wind": 56.1,
         "windDir": 284,
         "coeff": 47,
         "pmTimes": "12h01",
         "bmTimes": "05h21 / 18h04",
-        "totalWater": 4.33,
-        "effectivePower": 458,
+        "totalWater": 4.34,
+        "effectivePower": 463,
+        "cumulEnergy": 463.0,
+        "submersionHours": 11,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -2082,8 +2463,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.78,
         "effectivePower": 616,
+        "cumulEnergy": 870.7,
+        "submersionHours": 15,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2096,10 +2480,13 @@
         "coeff": 46,
         "pmTimes": "01h50 / 14h23",
         "bmTimes": "07h53 / 20h28",
-        "totalWater": 4.57,
+        "totalWater": 4.56,
         "effectivePower": 501,
+        "cumulEnergy": 979.9,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2114,8 +2501,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.13,
         "effectivePower": 101,
+        "cumulEnergy": 639.9,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2130,8 +2520,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.77,
         "effectivePower": 37,
+        "cumulEnergy": 388.9,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2146,8 +2539,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.63,
         "effectivePower": 131,
+        "cumulEnergy": 344.9,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2162,8 +2558,11 @@
         "bmTimes": "--",
         "totalWater": 4.52,
         "effectivePower": 277,
+        "cumulEnergy": 466.7,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -2173,16 +2572,19 @@
         "hs": 4.9,
         "tp": 12.1,
         "waveDir": 296,
-        "wind": 64.0,
+        "wind": 66.2,
         "windDir": 286,
         "coeff": 47,
         "pmTimes": "12h01",
         "bmTimes": "05h21 / 18h04",
-        "totalWater": 4.37,
-        "effectivePower": 476,
+        "totalWater": 4.38,
+        "effectivePower": 479,
+        "cumulEnergy": 479.0,
+        "submersionHours": 12,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -2196,8 +2598,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.79,
         "effectivePower": 620,
+        "cumulEnergy": 883.5,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2212,8 +2617,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.55,
         "effectivePower": 495,
+        "cumulEnergy": 980.9,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2228,8 +2636,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.25,
         "effectivePower": 117,
+        "cumulEnergy": 656.5,
+        "submersionHours": 5,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2244,8 +2655,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.76,
         "effectivePower": 37,
+        "cumulEnergy": 398.1,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2260,8 +2674,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.64,
         "effectivePower": 132,
+        "cumulEnergy": 351.0,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2276,8 +2693,11 @@
         "bmTimes": "--",
         "totalWater": 4.52,
         "effectivePower": 277,
+        "cumulEnergy": 470.1,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -2287,16 +2707,19 @@
         "hs": 4.9,
         "tp": 12.1,
         "waveDir": 296,
-        "wind": 56.6,
+        "wind": 60.6,
         "windDir": 281,
         "coeff": 47,
         "pmTimes": "12h01",
         "bmTimes": "05h21 / 18h04",
-        "totalWater": 4.35,
-        "effectivePower": 465,
+        "totalWater": 4.36,
+        "effectivePower": 472,
+        "cumulEnergy": 472.0,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -2310,8 +2733,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.81,
         "effectivePower": 620,
+        "cumulEnergy": 879.6,
+        "submersionHours": 18,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2324,10 +2750,13 @@
         "coeff": 46,
         "pmTimes": "01h50 / 14h23",
         "bmTimes": "07h53 / 20h28",
-        "totalWater": 4.56,
+        "totalWater": 4.57,
         "effectivePower": 623,
+        "cumulEnergy": 1106.8,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2342,8 +2771,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.26,
         "effectivePower": 117,
+        "cumulEnergy": 725.7,
+        "submersionHours": 6,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2358,8 +2790,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.76,
         "effectivePower": 37,
+        "cumulEnergy": 436.1,
+        "submersionHours": 1,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2374,8 +2809,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.64,
         "effectivePower": 132,
+        "cumulEnergy": 371.9,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2390,8 +2828,11 @@
         "bmTimes": "--",
         "totalWater": 4.52,
         "effectivePower": 277,
+        "cumulEnergy": 481.5,
+        "submersionHours": 15,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -2408,9 +2849,12 @@
         "bmTimes": "05h21 / 18h04",
         "totalWater": 4.46,
         "effectivePower": 570,
+        "cumulEnergy": 570.0,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -2424,8 +2868,11 @@
         "bmTimes": "06h33 / 19h21",
         "totalWater": 4.9,
         "effectivePower": 706,
+        "cumulEnergy": 1019.5,
+        "submersionHours": 18,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2440,8 +2887,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.63,
         "effectivePower": 719,
+        "cumulEnergy": 1279.7,
+        "submersionHours": 13,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2456,8 +2906,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.26,
         "effectivePower": 141,
+        "cumulEnergy": 844.8,
+        "submersionHours": 7,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2472,8 +2925,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.77,
         "effectivePower": 43,
+        "cumulEnergy": 507.6,
+        "submersionHours": 2,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2488,8 +2944,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.67,
         "effectivePower": 149,
+        "cumulEnergy": 428.2,
+        "submersionHours": 6,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2504,8 +2963,11 @@
         "bmTimes": "--",
         "totalWater": 4.54,
         "effectivePower": 312,
+        "cumulEnergy": 547.5,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -2522,9 +2984,12 @@
         "bmTimes": "05h21 / 18h04",
         "totalWater": 4.47,
         "effectivePower": 576,
+        "cumulEnergy": 576.0,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -2536,10 +3001,13 @@
         "coeff": 45,
         "pmTimes": "00h42 / 13h18",
         "bmTimes": "06h33 / 19h21",
-        "totalWater": 4.88,
+        "totalWater": 4.89,
         "effectivePower": 706,
+        "cumulEnergy": 1022.8,
+        "submersionHours": 20,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2554,8 +3022,11 @@
         "bmTimes": "07h53 / 20h28",
         "totalWater": 4.62,
         "effectivePower": 709,
+        "cumulEnergy": 1271.5,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2570,8 +3041,11 @@
         "bmTimes": "08h56 / 21h19",
         "totalWater": 3.25,
         "effectivePower": 140,
+        "cumulEnergy": 839.3,
+        "submersionHours": 7,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2586,8 +3060,11 @@
         "bmTimes": "09h46 / 22h03",
         "totalWater": 2.77,
         "effectivePower": 43,
+        "cumulEnergy": 504.6,
+        "submersionHours": 2,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2602,8 +3079,11 @@
         "bmTimes": "10h28 / 22h43",
         "totalWater": 3.68,
         "effectivePower": 150,
+        "cumulEnergy": 427.5,
+        "submersionHours": 7,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2618,8 +3098,11 @@
         "bmTimes": "--",
         "totalWater": 4.54,
         "effectivePower": 312,
+        "cumulEnergy": 547.1,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -2636,9 +3119,12 @@
         "bmTimes": "05h33 / 18h12",
         "totalWater": 4.71,
         "effectivePower": 562,
+        "cumulEnergy": 562.0,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -2652,8 +3138,11 @@
         "bmTimes": "06h43 / 19h23",
         "totalWater": 5.11,
         "effectivePower": 706,
+        "cumulEnergy": 1015.1,
+        "submersionHours": 21,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2666,10 +3155,13 @@
         "coeff": 46,
         "pmTimes": "01h54 / 14h29",
         "bmTimes": "07h54 / 20h27",
-        "totalWater": 4.84,
+        "totalWater": 4.83,
         "effectivePower": 689,
+        "cumulEnergy": 1247.3,
+        "submersionHours": 17,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2684,8 +3176,11 @@
         "bmTimes": "08h57 / 21h22",
         "totalWater": 3.52,
         "effectivePower": 140,
+        "cumulEnergy": 826.0,
+        "submersionHours": 9,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2700,8 +3195,11 @@
         "bmTimes": "09h49 / 22h10",
         "totalWater": 3.05,
         "effectivePower": 43,
+        "cumulEnergy": 497.3,
+        "submersionHours": 6,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2716,8 +3214,11 @@
         "bmTimes": "10h35 / 22h51",
         "totalWater": 3.92,
         "effectivePower": 149,
+        "cumulEnergy": 422.5,
+        "submersionHours": 8,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2732,8 +3233,11 @@
         "bmTimes": "--",
         "totalWater": 4.53,
         "effectivePower": 310,
+        "cumulEnergy": 542.4,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -2743,16 +3247,19 @@
         "hs": 5.4,
         "tp": 12.0,
         "waveDir": 294,
-        "wind": 35.3,
+        "wind": 39.2,
         "windDir": 272,
         "coeff": 47,
         "pmTimes": "12h11",
         "bmTimes": "05h33 / 18h12",
-        "totalWater": 4.61,
-        "effectivePower": 515,
+        "totalWater": 4.63,
+        "effectivePower": 523,
+        "cumulEnergy": 523.0,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -2766,8 +3273,11 @@
         "bmTimes": "06h43 / 19h23",
         "totalWater": 5.02,
         "effectivePower": 658,
+        "cumulEnergy": 945.7,
+        "submersionHours": 21,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2782,8 +3292,11 @@
         "bmTimes": "07h54 / 20h27",
         "totalWater": 4.76,
         "effectivePower": 647,
+        "cumulEnergy": 1167.1,
+        "submersionHours": 15,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2798,8 +3311,11 @@
         "bmTimes": "08h57 / 21h22",
         "totalWater": 3.51,
         "effectivePower": 140,
+        "cumulEnergy": 781.9,
+        "submersionHours": 9,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2814,8 +3330,11 @@
         "bmTimes": "09h49 / 22h10",
         "totalWater": 3.05,
         "effectivePower": 43,
+        "cumulEnergy": 473.0,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2830,8 +3349,11 @@
         "bmTimes": "10h35 / 22h51",
         "totalWater": 3.92,
         "effectivePower": 149,
+        "cumulEnergy": 409.2,
+        "submersionHours": 8,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2846,8 +3368,11 @@
         "bmTimes": "--",
         "totalWater": 4.53,
         "effectivePower": 310,
+        "cumulEnergy": 535.1,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -2857,16 +3382,19 @@
         "hs": 5.5,
         "tp": 12.1,
         "waveDir": 295,
-        "wind": 51.5,
+        "wind": 62.3,
         "windDir": 273,
         "coeff": 47,
         "pmTimes": "11h26",
         "bmTimes": "04h47 / 17h32",
-        "totalWater": 4.68,
-        "effectivePower": 575,
+        "totalWater": 4.72,
+        "effectivePower": 600,
+        "cumulEnergy": 600.0,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -2880,8 +3408,11 @@
         "bmTimes": "05h57 / 18h39",
         "totalWater": 5.02,
         "effectivePower": 691,
+        "cumulEnergy": 1021.0,
+        "submersionHours": 21,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2896,8 +3427,11 @@
         "bmTimes": "07h07 / 19h41",
         "totalWater": 4.76,
         "effectivePower": 672,
+        "cumulEnergy": 1233.6,
+        "submersionHours": 15,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2912,8 +3446,11 @@
         "bmTimes": "08h08 / 20h33",
         "totalWater": 3.48,
         "effectivePower": 149,
+        "cumulEnergy": 827.5,
+        "submersionHours": 7,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2928,8 +3465,11 @@
         "bmTimes": "08h59 / 21h17",
         "totalWater": 2.98,
         "effectivePower": 44,
+        "cumulEnergy": 499.1,
+        "submersionHours": 4,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -2944,8 +3484,11 @@
         "bmTimes": "09h42 / 21h56",
         "totalWater": 3.84,
         "effectivePower": 150,
+        "cumulEnergy": 424.5,
+        "submersionHours": 8,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -2960,8 +3503,11 @@
         "bmTimes": "--",
         "totalWater": 4.57,
         "effectivePower": 321,
+        "cumulEnergy": 554.5,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -2971,16 +3517,19 @@
         "hs": 5.5,
         "tp": 12.1,
         "waveDir": 295,
-        "wind": 55.6,
+        "wind": 62.5,
         "windDir": 273,
         "coeff": 47,
         "pmTimes": "11h26",
         "bmTimes": "04h47 / 17h32",
-        "totalWater": 4.68,
-        "effectivePower": 585,
+        "totalWater": 4.71,
+        "effectivePower": 600,
+        "cumulEnergy": 600.0,
+        "submersionHours": 15,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -2994,8 +3543,11 @@
         "bmTimes": "05h57 / 18h39",
         "totalWater": 5.04,
         "effectivePower": 708,
+        "cumulEnergy": 1038.0,
+        "submersionHours": 19,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -3010,8 +3562,11 @@
         "bmTimes": "07h07 / 19h41",
         "totalWater": 4.76,
         "effectivePower": 684,
+        "cumulEnergy": 1254.9,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -3026,8 +3581,11 @@
         "bmTimes": "08h08 / 20h33",
         "totalWater": 3.47,
         "effectivePower": 150,
+        "cumulEnergy": 840.2,
+        "submersionHours": 7,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -3042,8 +3600,11 @@
         "bmTimes": "08h59 / 21h17",
         "totalWater": 2.96,
         "effectivePower": 44,
+        "cumulEnergy": 506.1,
+        "submersionHours": 3,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -3058,9 +3619,12 @@
         "bmTimes": "09h42 / 21h56",
         "totalWater": 3.84,
         "effectivePower": 149,
-        "duneAttack": true,
-        "cutEstran": false,
-        "status": "dune"
+        "cumulEnergy": 427.4,
+        "submersionHours": 8,
+        "duneAttack": false,
+        "cutEstran": true,
+        "isAvere": false,
+        "status": "cut"
       },
       {
         "date": "2027-01-06",
@@ -3074,8 +3638,11 @@
         "bmTimes": "--",
         "totalWater": 4.57,
         "effectivePower": 322,
+        "cumulEnergy": 557.1,
+        "submersionHours": 16,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ],
@@ -3092,9 +3659,12 @@
         "bmTimes": "04h47 / 17h32",
         "totalWater": 4.72,
         "effectivePower": 583,
+        "cumulEnergy": 583.0,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
-        "status": "dune"
+        "isAvere": true,
+        "status": "avere"
       },
       {
         "date": "2027-01-01",
@@ -3108,8 +3678,11 @@
         "bmTimes": "05h57 / 18h39",
         "totalWater": 5.1,
         "effectivePower": 707,
+        "cumulEnergy": 1027.7,
+        "submersionHours": 18,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -3124,8 +3697,11 @@
         "bmTimes": "07h07 / 19h41",
         "totalWater": 4.8,
         "effectivePower": 689,
+        "cumulEnergy": 1254.2,
+        "submersionHours": 14,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       },
       {
@@ -3140,8 +3716,11 @@
         "bmTimes": "08h08 / 20h33",
         "totalWater": 3.46,
         "effectivePower": 147,
+        "cumulEnergy": 836.8,
+        "submersionHours": 7,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -3156,8 +3735,11 @@
         "bmTimes": "08h59 / 21h17",
         "totalWater": 2.96,
         "effectivePower": 44,
+        "cumulEnergy": 504.2,
+        "submersionHours": 2,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -3172,8 +3754,11 @@
         "bmTimes": "09h42 / 21h56",
         "totalWater": 3.83,
         "effectivePower": 144,
+        "cumulEnergy": 421.3,
+        "submersionHours": 6,
         "duneAttack": false,
         "cutEstran": true,
+        "isAvere": false,
         "status": "cut"
       },
       {
@@ -3188,8 +3773,11 @@
         "bmTimes": "--",
         "totalWater": 4.58,
         "effectivePower": 316,
+        "cumulEnergy": 547.7,
+        "submersionHours": 15,
         "duneAttack": true,
         "cutEstran": false,
+        "isAvere": false,
         "status": "dune"
       }
     ]
