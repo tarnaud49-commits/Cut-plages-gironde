@@ -149,13 +149,19 @@
         g.insertAdjacentHTML('beforeend',`<g class="plage-point" onclick="sel='${id}';drawPts();drawDet('${id}')">${ring}<circle cx="${x}" cy="${y}" r="${isS?rb*1.35:rb}" fill="${col}" stroke="${isS?'#facc15':'#fff'}" stroke-width="${Math.max(0.5,1.3*sc)}"/><text x="${Number(x)+rb*1.8}" y="${Number(y)+fs*0.35}" fill="${isS?'#facc15':'#f1f5f9'}" font-size="${fs}" font-weight="${isS?'700':'500'}">${nom}</text></g>`);
       });
     }
-    function drawDet(k){
+        function drawDet(k){
       const p=P.find(x=>at(x,0)===k)||at(P,0); sel=at(p,0); const nom=at(p,1), berme=at(p,4), dune=at(p,5), pv=getD(sel,day);
-      const isD=pv.duneAttack||pv.status==='dune', isC=!isD&&(pv.cutEstran||pv.status==='cut');
+      const dStr = at(D, day) || pv.date || '';
+      const isUserRep = (typeof userReports !== 'undefined') && !!userReports[sel+'_'+dStr];
+      const isA = pv.isAvere || pv.status==='avere' || isUserRep;
+      const isD = !isA && (pv.duneAttack || pv.status==='dune');
+      const isC = !isA && !isD && (pv.cutEstran || pv.status==='cut');
       let bg=`<span class="badge badge-safe">Profil stable</span>`, dg="Houle et niveau d'eau sous les seuils critiques.";
-      if(isC){bg=`<span class="badge badge-cut">🔵 Risque de CUT d'estran</span>`;dg=`Puissance effective (${pv.effectivePower} kW/m, houle + vent) : risque d'entaille sur la berme (+${berme}m NGF).`;}
+      if(isA){bg=`<span class="badge badge-avere">🟣 IMPACT ÉROSIF AVÉRÉ</span>`;dg=`Érosion confirmée ${isUserRep ? '(constat terrain validé)' : '(fatigue sédimentaire cumulée)'} : perte de sable sur la berme ou le pied de dune.`;}
+      else if(isC){bg=`<span class="badge badge-cut">🔵 Risque de CUT d'estran</span>`;dg=`Puissance effective (${pv.effectivePower} kW/m) et submersion (${pv.submersionHours||0}h) : risque d'entaille sur la berme (+${berme}m NGF).`;}
       else if(isD){bg=`<span class="badge badge-dune">🔴 ALERTE ATTAQUE PIED DE DUNE</span>`;dg=`Niveau d'eau max (+${pv.totalWater}m NGF) atteignant le pied de dune (+${dune}m NGF).`;}
       const wy=Math.max(20,Math.min(110,115-pv.totalWater*16)), by=115-berme*16, dy=115-dune*16;
+      const btnLabel = isUserRep ? "✅ Impact avéré confirmé (Annuler)" : "🟣 Confirmer un cut / attaque avérée sur place";
       let html = `<h2>${nom}</h2>${bg}`;
       html += `<p style="font-size:0.82rem;color:#cbd5e1;line-height:1.4;">${dg}</p>`;
       html += `<div class="grid">`;
@@ -170,7 +176,9 @@
       html += `<div class="metric"><label>Cote Berme</label><strong>+${berme} m NGF</strong></div>`;
       html += `<div class="metric"><label>Pied de Dune</label><strong>+${dune} m NGF</strong></div>`;
       html += `</div>`;
-      html += `<button class="btn-report ${isUserRep?'active':''}" onclick="toggleReport('${sel}','${dStr}')">${btnLabel}</button>`;
+      if (typeof toggleReport === 'function') {
+        html += `<button class="btn-report ${isUserRep?'active':''}" onclick="toggleReport('${sel}','${dStr}')">${btnLabel}</button>`;
+      }
       html += `<div class="profile-box"><svg viewBox="0 0 300 130" style="width:100%;height:130px;">`;
       html += `<rect x="0" y="${wy}" width="300" height="${130-wy}" fill="rgba(56,189,248,0.35)"/>`;
       html += `<line x1="0" y1="${wy}" x2="260" y2="${wy}" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4"/>`;
@@ -182,10 +190,7 @@
       document.getElementById('detail-card').innerHTML = html;
     }
     const td=new Date(); D=Array.from({length:7},(_,i)=>{const d=new Date(td);d.setDate(td.getDate()+i);return d.toISOString().slice(0,10);});
-        function toXY(la, lo) { return [Number((120 + ((lo + 1.28) / 0.23) * 80).toFixed(1)), Number((55 + ((45.58 - la) / 1.16) * 555).toFixed(1))]; }
- const coastPts = Array.of([45.585,-1.06],[45.568,-1.085],[45.515,-1.132],[45.485,-1.142],[45.378,-1.161],[45.221,-1.178],[45.085,-1.192],[45.002,-1.201],[44.892,-1.215],[44.812,-1.226],[44.738,-1.239],[44.645,-1.256],[44.602,-1.248],[44.605,-1.230],[44.685,-1.195],[44.745,-1.115],[44.715,-1.055],[44.665,-1.065],[44.645,-1.145],[44.615,-1.195],[44.588,-1.218],[44.572,-1.226],[44.512,-1.245],[44.448,-1.254],[44.415,-1.260],[44.415,-0.85],[45.585,-0.85]);
- document.getElementById('land-poly').setAttribute('points', coastPts.map(c => toXY(c[0], c[1]).join(',')).join(' '));
-drawZoom(); drawDates(); drawPts(); drawDet(sel);
+    drawZoom(); drawDates(); drawPts(); drawDet(sel);
     fetch('data_littoral.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(raw=>{if(raw&&raw.beaches){B=raw.beaches;const fk=at(Object.keys(B),0);if(fk&&Array.isArray(B[fk]))D=B[fk].map(x=>x.date);document.getElementById('update-info').textContent=`Mise à jour : ${raw.updated_at||'OK'}`;drawDates();drawPts();drawDet(sel);}else{document.getElementById('update-info').textContent="Affichage actif";}}).catch(()=>{document.getElementById('update-info').textContent="Affichage actif";});
   </script>
 </body>
